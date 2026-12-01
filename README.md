@@ -27,12 +27,9 @@ Nella configurazione iniziale, il server web presenta due criticità tipiche deg
 nmap -sV -sC -p- 172.29.0.20
 ```
 
-### Risultato rilevato (Pre-Remediation)
-```text
-PORT   STATE SERVICE VERSION
-80/tcp open  http    nginx 1.31.10
-|_http-server-header: nginx/1.31.10
-```
+### Prova visiva (Pre-Remediation)
+![Scansione Nmap Pre-Remediation](images/nmap_prima.png)
+
 **Rischio Enterprise:** Conoscere la versione esatta del software consente a un attaccante di ricercare exploit mirati (CVE) specifici per quella release.
 
 ---
@@ -56,11 +53,8 @@ Dopo aver applicato le modifiche con `docker compose up -d`, la scansione di ver
 nmap -sV -sC -p 80 172.29.0.20
 ```
 
-### Risultato rilevato (Post-Remediation)
-```text
-PORT   STATE SERVICE VERSION
-80/tcp open  http    nginx
-```
+### Prova visiva (Post-Remediation)
+![Scansione Nmap Post-Remediation](images/nmap_dopo.png)
 
 ---
 
@@ -78,3 +72,11 @@ docker compose up -d
 docker exec -it lab-kali bash -c "apt update && apt install -y nmap"
 docker exec -it lab-kali nmap -sV -sC -p 80 172.29.0.20
 ```
+
+---
+
+## Key Skills Demonstrated
+* **Vulnerability Assessment & Recon:** Scansione porte e rilevamento servizi/versioni tramite Nmap.
+* **Web Server Hardening:** Mitigazione di *Information Disclosure* (Banner Grabbing) su Nginx (`server_tokens off`).
+* **Network Segmentation:** Isolamento dei container tramite bridge network dedicata e riduzione della superficie d'attacco esterna.
+* **Container Orchestration & IaC:** Gestione dichiarativa dell'infrastruttura e delle configurazioni sicure tramite Docker Compose.
