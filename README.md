@@ -65,10 +65,10 @@ nmap -sV -sC -p 80 172.29.0.20
 git clone https://github.com
 cd Basic-Port-Hardening-Lab
 
-# 2. Avvia i container
+# 2. Avvia i container (costruisce Kali con Nmap preinstallato)
 docker compose up -d --build
 
-# 3. Installa Nmap su Kali ed esegui la scansione
+# 3. Esegui la scansione di verifica
 docker exec -it lab-kali nmap -sV -sC -p 80 172.29.0.20
 ```
 
