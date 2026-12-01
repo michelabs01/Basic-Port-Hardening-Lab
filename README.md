@@ -62,7 +62,7 @@ nmap -sV -sC -p 80 172.29.0.20
 
 ```bash
 # 1. Clona il repository
-git clone https://github.com
+git clone https://github.com/michelabs01/Basic-Port-Hardening-Lab.git
 cd Basic-Port-Hardening-Lab
 
 # 2. Avvia i container (costruisce Kali con Nmap preinstallato)
