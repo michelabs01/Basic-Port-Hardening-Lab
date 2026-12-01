@@ -1,4 +1,4 @@
-# Enterprise Port Hardening & Vulnerability Audit Lab
+# Basic Port Hardening Lab
 
 Laboratorio pratico di **Cybersecurity (Red & Blue Team)** basato su **Docker Compose**.  
 L'obiettivo del progetto è simulare un audit di sicurezza su un web server interno aziendale utilizzando **Kali Linux** e **Nmap**, individuare i rischi di esposizione e applicare le relative contromisure di **Hardening** in ottica enterprise.
@@ -63,7 +63,7 @@ nmap -sV -sC -p 80 172.29.0.20
 ```bash
 # 1. Clona il repository
 git clone https://github.com
-cd Enterprise-Port-Hardening-Lab
+cd Basic-Port-Hardening-Lab
 
 # 2. Avvia i container
 docker compose up -d --build
