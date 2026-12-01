@@ -1,6 +1,6 @@
 services:
   scanner-kali:
-    image: kalilinux/kali-rolling
+    build: ./kali
     container_name: lab-kali
     cap_add:
       - NET_ADMIN

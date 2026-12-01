@@ -47,7 +47,7 @@ Per mitigare i rischi individuati sono state applicate due contromisure:
 
 ## Fase 3: Verifica Post-Remediation
 
-Dopo aver applicato le modifiche con `docker compose up -d`, la scansione di verifica conferma la riduzione della superficie d'attacco:
+Dopo aver applicato le modifiche con `docker compose up -d --build`, la scansione di verifica conferma la riduzione della superficie d'attacco:
 
 ```bash
 nmap -sV -sC -p 80 172.29.0.20
@@ -66,10 +66,9 @@ git clone https://github.com
 cd Enterprise-Port-Hardening-Lab
 
 # 2. Avvia i container
-docker compose up -d
+docker compose up -d --build
 
 # 3. Installa Nmap su Kali ed esegui la scansione
-docker exec -it lab-kali bash -c "apt update && apt install -y nmap"
 docker exec -it lab-kali nmap -sV -sC -p 80 172.29.0.20
 ```
 
